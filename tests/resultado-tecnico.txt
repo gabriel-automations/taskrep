@@ -1,0 +1,272 @@
+TAP version 13
+# (node:7345) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: cargo Conselheiro e áreas iniciais, configuração de área obrigatória e snapshot da escala
+ok 1 - cargo Conselheiro e áreas iniciais, configuração de área obrigatória e snapshot da escala
+  ---
+  duration_ms: 24.19869
+  type: 'test'
+  ...
+# Subtest: gestão conclui etapa alheia e registra autor separado do responsável
+ok 2 - gestão conclui etapa alheia e registra autor separado do responsável
+  ---
+  duration_ms: 6.454554
+  type: 'test'
+  ...
+# Subtest: domingo 18h: geração automática idempotente, oito domingos e oito unidades sem repetição
+ok 3 - domingo 18h: geração automática idempotente, oito domingos e oito unidades sem repetição
+  ---
+  duration_ms: 26.000788
+  type: 'test'
+  ...
+# Subtest: horário configurável pela gestão e recuperação da escala vigente se servidor estava desligado
+ok 4 - horário configurável pela gestão e recuperação da escala vigente se servidor estava desligado
+  ---
+  duration_ms: 10.094963
+  type: 'test'
+  ...
+# Subtest: postergação efetiva no dia seguinte; fim do domingo encerra sem acumular
+ok 5 - postergação efetiva no dia seguinte; fim do domingo encerra sem acumular
+  ---
+  duration_ms: 15.538571
+  type: 'test'
+  ...
+# Subtest: manutenção segue disponível terça e quarta; na sexta postergada e conclusão em atraso no domingo
+ok 6 - manutenção segue disponível terça e quarta; na sexta postergada e conclusão em atraso no domingo
+  ---
+  duration_ms: 6.710669
+  type: 'test'
+  ...
+# Subtest: reatribui apenas etapas em aberto, inclusive as duas tarefas agrupadas, com autoria e motivo
+ok 7 - reatribui apenas etapas em aberto, inclusive as duas tarefas agrupadas, com autoria e motivo
+  ---
+  duration_ms: 14.02542
+  type: 'test'
+  ...
+# Subtest: falha de registro reverte reatribuição e impede troca sem auditoria
+ok 8 - falha de registro reverte reatribuição e impede troca sem auditoria
+  ---
+  duration_ms: 7.456904
+  type: 'test'
+  ...
+# Subtest: migração de cargo, horário e preservação de registros ao reabrir base
+ok 9 - migração de cargo, horário e preservação de registros ao reabrir base
+  ---
+  duration_ms: 54.688118
+  type: 'test'
+  ...
+# (node:7346) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: login rejeita credenciais erradas e identidade sem sessão
+ok 10 - login rejeita credenciais erradas e identidade sem sessão
+  ---
+  duration_ms: 492.944753
+  type: 'test'
+  ...
+# Subtest: sessão identifica morador, restringe administração e termina no logout
+ok 11 - sessão identifica morador, restringe administração e termina no logout
+  ---
+  duration_ms: 345.341133
+  type: 'test'
+  ...
+# Subtest: senhas armazenadas como hashes com salt e desativação revoga acesso
+ok 12 - senhas armazenadas como hashes com salt e desativação revoga acesso
+  ---
+  duration_ms: 373.934437
+  type: 'test'
+  ...
+# Subtest: novo cadastro tem credencial inicial provisionada sem expor hash na API de estado
+ok 13 - novo cadastro tem credencial inicial provisionada sem expor hash na API de estado
+  ---
+  duration_ms: 365.546557
+  type: 'test'
+  ...
+# (node:7347) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: não permite rebaixar sem sucessor, vice não altera titular e não há nomeação paralela
+ok 14 - não permite rebaixar sem sucessor, vice não altera titular e não há nomeação paralela
+  ---
+  duration_ms: 20.538231
+  type: 'test'
+  ...
+# Subtest: edição e transferência atômicas, permissões da sessão e auditoria
+ok 15 - edição e transferência atômicas, permissões da sessão e auditoria
+  ---
+  duration_ms: 419.087184
+  type: 'test'
+  ...
+# Subtest: sucessor não pode ser o próprio titular, inativo, inexistente ou indicado fora da transferência
+ok 16 - sucessor não pode ser o próprio titular, inativo, inexistente ou indicado fora da transferência
+  ---
+  duration_ms: 6.02174
+  type: 'test'
+  ...
+# Subtest: recupera banco legado sem decano pela edição de morador pelo vice
+ok 17 - recupera banco legado sem decano pela edição de morador pelo vice
+  ---
+  duration_ms: 6.652301
+  type: 'test'
+  ...
+# Subtest: falha na auditoria reverte ambos os cargos e demais campos
+ok 18 - falha na auditoria reverte ambos os cargos e demais campos
+  ---
+  duration_ms: 3.848253
+  type: 'test'
+  ...
+# Subtest: inativação do titular exige transferência e invalida sessão
+ok 19 - inativação do titular exige transferência e invalida sessão
+  ---
+  duration_ms: 330.111152
+  type: 'test'
+  ...
+# Subtest: edição comum do titular não exige sucessor
+ok 20 - edição comum do titular não exige sucessor
+  ---
+  duration_ms: 4.364271
+  type: 'test'
+  ...
+# (node:7378) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: manutenção pendente ou atrasada aparece uma única vez, na quinta
+ok 21 - manutenção pendente ou atrasada aparece uma única vez, na quinta
+  ---
+  duration_ms: 1.099578
+  type: 'test'
+  ...
+# Subtest: manutenção feita aparece no dia real da conclusão, inclusive em atraso
+ok 22 - manutenção feita aparece no dia real da conclusão, inclusive em atraso
+  ---
+  duration_ms: 0.188244
+  type: 'test'
+  ...
+# Subtest: limpeza fixa mantém seu dia original e duas etapas no mesmo dia não se sobrepõem
+ok 23 - limpeza fixa mantém seu dia original e duas etapas no mesmo dia não se sobrepõem
+  ---
+  duration_ms: 8.186074
+  type: 'test'
+  ...
+# Subtest: corrige nomes iniciais legados sem editar histórico, credenciais ou dados de terceiros
+ok 24 - corrige nomes iniciais legados sem editar histórico, credenciais ou dados de terceiros
+  ---
+  duration_ms: 60.354287
+  type: 'test'
+  ...
+# (node:7389) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: dados iniciais: 8 moradores, 8 unidades, escala e 31 etapas
+ok 25 - dados iniciais: 8 moradores, 8 unidades, escala e 31 etapas
+  ---
+  duration_ms: 38.890946
+  type: 'test'
+  ...
+# Subtest: UC06/08: conclusão normal e histórico na mesma operação
+ok 26 - UC06/08: conclusão normal e histórico na mesma operação
+  ---
+  duration_ms: 6.049602
+  type: 'test'
+  ...
+# Subtest: bloqueia responsável diferente e duplicidade
+ok 27 - bloqueia responsável diferente e duplicidade
+  ---
+  duration_ms: 7.584748
+  type: 'test'
+  ...
+# Subtest: bloqueia conclusão antes da abertura e após fim da semana
+ok 28 - bloqueia conclusão antes da abertura e após fim da semana
+  ---
+  duration_ms: 4.993459
+  type: 'test'
+  ...
+# Subtest: prazo até 23:59:59 e conclusão tardia antes do processamento
+ok 29 - prazo até 23:59:59 e conclusão tardia antes do processamento
+  ---
+  duration_ms: 5.520234
+  type: 'test'
+  ...
+# Subtest: processamento de atrasos não duplica registros e permite concluir obrigação postergada
+ok 30 - processamento de atrasos não duplica registros e permite concluir obrigação postergada
+  ---
+  duration_ms: 10.123326
+  type: 'test'
+  ...
+# Subtest: histórico bloqueia UPDATE, DELETE e INSERT OR REPLACE
+ok 31 - histórico bloqueia UPDATE, DELETE e INSERT OR REPLACE
+  ---
+  duration_ms: 4.730924
+  type: 'test'
+  ...
+# Subtest: histórico conserva nomes e títulos de etapas publicadas
+ok 32 - histórico conserva nomes e títulos de etapas publicadas
+  ---
+  duration_ms: 6.086298
+  type: 'test'
+  ...
+# Subtest: rollback impede conclusão sem auditoria
+ok 33 - rollback impede conclusão sem auditoria
+  ---
+  duration_ms: 7.124934
+  type: 'test'
+  ...
+# Subtest: persistência real após fechar e reabrir banco
+ok 34 - persistência real após fechar e reabrir banco
+  ---
+  duration_ms: 40.71073
+  type: 'test'
+  ...
+# Subtest: rodízio de 8 semanas: cada morador passa pelas 8 unidades
+ok 35 - rodízio de 8 semanas: cada morador passa pelas 8 unidades
+  ---
+  duration_ms: 18.07796
+  type: 'test'
+  ...
+# Subtest: regimes padrão, diário e dias específicos
+ok 36 - regimes padrão, diário e dias específicos
+  ---
+  duration_ms: 1.426652
+  type: 'test'
+  ...
+# Subtest: cadastro de morador, inativação e validação de 8 ativos
+ok 37 - cadastro de morador, inativação e validação de 8 ativos
+  ---
+  duration_ms: 7.451707
+  type: 'test'
+  ...
+# Subtest: permissões de administração e e-mail único
+ok 38 - permissões de administração e e-mail único
+  ---
+  duration_ms: 5.275796
+  type: 'test'
+  ...
+# Subtest: cadastro e agrupamento de tarefas; escala anterior preservada
+ok 39 - cadastro e agrupamento de tarefas; escala anterior preservada
+  ---
+  duration_ms: 5.693215
+  type: 'test'
+  ...
+# Subtest: geração rejeita unidade vazia e não grava escala incompleta
+ok 40 - geração rejeita unidade vazia e não grava escala incompleta
+  ---
+  duration_ms: 3.770346
+  type: 'test'
+  ...
+# Subtest: catálogo inicial Alambique: 9 tarefas, grupo Louça + Geladeira e 7 dias de Louça
+ok 41 - catálogo inicial Alambique: 9 tarefas, grupo Louça + Geladeira e 7 dias de Louça
+  ---
+  duration_ms: 3.329551
+  type: 'test'
+  ...
+# Subtest: conclusão tardia antes do temporizador registra atraso e conclusão sem duplicar
+ok 42 - conclusão tardia antes do temporizador registra atraso e conclusão sem duplicar
+  ---
+  duration_ms: 5.236426
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1648.233714

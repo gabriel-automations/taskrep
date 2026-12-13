@@ -1,0 +1,9 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {TaskRep} from '../backend/servico.js';
+import {Auth} from '../backend/auth.js';
+function fixture(t){const s=new TaskRep(':memory:',{relogio:()=> '2026-12-07T12:00:00'});t.after(()=>s.close());return {s,a:new Auth(s)};}
+test('login rejeita credenciais erradas e identidade sem sessão',t=>{const {a}=fixture(t);assert.throws(()=>a.entrar('morador1@example.test','errada'),/inválidos/);assert.throws(()=>a.ator('1'),/Entre/);assert.throws(()=>a.entrar('naoexiste@example.test','TaskRep-01!'),/inválidos/);});
+test('sessão identifica morador, restringe administração e termina no logout',t=>{const {s,a}=fixture(t);const token=a.entrar('morador4@example.test','TaskRep-04!');assert.equal(a.ator(token),4);assert.throws(()=>s.gerar(a.ator(token),'2026-12-14'),/restrito/);a.sair(token);assert.throws(()=>a.ator(token),/Entre/);});
+test('senhas armazenadas como hashes com salt e desativação revoga acesso',t=>{const {s,a}=fixture(t);const c=s.one('SELECT * FROM credencial WHERE morador_id=1');assert.notEqual(c.hash,'TaskRep-01!');assert.equal(c.hash.length,128);const token=a.entrar('morador4@example.test','TaskRep-04!');s.salvarMorador(1,{...s.estado(1).moradores.find(m=>m.id===4),ativo:false});assert.throws(()=>a.ator(token),/Sessão inválida/);assert.throws(()=>a.entrar('morador4@example.test','TaskRep-04!'),/inválidos/);});
+test('novo cadastro tem credencial inicial provisionada sem expor hash na API de estado',t=>{const {s,a}=fixture(t);const id=s.salvarMorador(1,{nome:'Morador Teste',email:'novo@example.test',data_ingresso:'2026-12-07',cargo:'Morador'});const token=a.entrar('novo@example.test',`TaskRep-${String(id).padStart(2,'0')}!`);assert.equal(a.ator(token),id);assert.ok(!('hash' in s.estado(1).moradores[0]));});

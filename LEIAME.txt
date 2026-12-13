@@ -1,0 +1,111 @@
+SISTEMA: TaskRep — Sistema de Gestão e Auditoria de Tarefas Domésticas
+CLIENTE: Decano da República Alambique
+EQUIPE: Gabriel Santos Caldeira, João Vitor Pereira Machado e Vinícius Cardoso de Souza
+DISCIPLINA: CSI485 — Engenharia de Software I — 2026/2 — UFOP/ICEA
+ENTREGA: E4-1 — MVP (versão funcional 2.5; tag prevista: mvp)
+
+-- ACESSO E INSTALAÇÃO --
+
+Repositório: https://github.com/gabriel-automations/taskrep
+Acesso ao MVP: http://127.0.0.1:8080, após iniciar o servidor local.
+
+Requisitos de software e hardware:
+- Computador com Node.js 22.13 ou superior (recomendado Node.js 24 LTS), npm, terminal e navegador moderno.
+- Conexão à internet para baixar o código e as dependências na primeira instalação.
+- Porta TCP 8080 disponível e permissão de escrita na pasta do projeto.
+- Git, caso opte por clonar o repositório. Não há requisito mínimo de RAM ou CPU medido.
+- Não requer Java, Python, Docker ou servidor de banco de dados externo. O SQLite é fornecido pelo Node.js.
+
+Passo a passo:
+1. Após a publicação da tag mvp, clone a versão da entrega:
+     git clone --branch mvp https://github.com/gabriel-automations/taskrep.git
+     cd taskrep
+   Alternativamente, baixe e extraia o ZIP da tag mvp no GitHub e abra a pasta que contém package.json.
+2. Verifique a instalação do Node.js e npm:
+     node -v
+     npm -v
+3. Na raiz do projeto, instale as dependências:
+     npm ci
+4. Inicie a aplicação:
+     npm start
+5. Abra http://127.0.0.1:8080 no navegador e utilize as credenciais fictícias abaixo.
+6. Para encerrar, pressione Ctrl+C no terminal.
+
+O comando npm start compila o frontend e inicia o servidor Express. O banco data/taskrep.db é criado automaticamente no primeiro acesso ao servidor, com dados fictícios iniciais. Os registros persistem entre execuções. Se a porta 8080 estiver ocupada, encerre o outro servidor antes de iniciar. Não publique a pasta data.
+
+-- COMO TESTAR --
+
+Casos de uso implementados (identificadores do diagrama da Etapa 3; conferir nota de rastreabilidade abaixo):
+UC01 — Autenticar no Sistema;
+UC02 — Gerenciar Moradores e Cargos;
+UC03 — Gerenciar Tarefas e Regimes;
+UC04 — Gerar Rodízio Semanal;
+UC05 — Consultar Escala Semanal;
+UC06 — Registrar Conclusão de Etapa;
+UC07 — Consultar Histórico Imutável;
+UC08 — Registrar Ocorrência no Histórico;
+UC14 — Postergar Etapa Atrasada (23h59).
+
+Roteiro sugerido para o avaliador:
+1. UC01: entre com Alex (Decano), saia e entre com Daniel (Morador). Confira que apenas a gestão possui os menus administrativos. Uma senha incorreta deve ser rejeitada.
+2. UC02: como Decano, acesse Moradores. Confira a ordem por ingresso e os cargos. Cadastre um morador fictício e inative-o antes de gerar uma nova escala. Edite o cargo do Decano para verificar a exigência de sucessor; cancele para manter a configuração inicial.
+3. UC03: como gestão, acesse Tarefas e confira cômodo, descrição e regime. Verifique a associação de Louça e Geladeira ao mesmo grupo e as etapas individuais. Alterações no catálogo afetam novas escalas. Preserve oito moradores ativos e oito unidades válidas para os testes seguintes.
+4. UC04: em Organizar escala, confira o horário automático de domingo (18:00 por padrão). Para verificar o rodízio manual, selecione uma segunda-feira futura ainda não publicada e clique em Gerar escala. Compare o quadro das duas semanas. Não deve ser possível publicar novamente a mesma semana. A geração automática pode ser verificada pelo roteiro de simulação abaixo.
+5. UC05: acesse Quadro da casa, confira tarefas e responsáveis e abra Minhas tarefas com uma conta de Morador. Clique em uma marcação para consultar os detalhes e o prazo.
+6. UC06: com o responsável ou com Decano/Vice-decano, selecione uma etapa aberta da semana vigente e registre a conclusão. O quadro deve refletir a alteração e mostrar a data/hora. Tente repetir a ação ou concluir uma tarefa alheia como morador comum; a operação deve ser bloqueada.
+7. UC08: abra os detalhes da etapa concluída e confira a ocorrência, o responsável e o autor do registro. Como gestão, abra uma etapa vigente e utilize Alterar responsável do grupo, indicando um novo responsável e justificativa. Somente etapas em aberto devem ser reatribuídas, sem modificar a distribuição futura. Confira o registro da alteração.
+8. UC14: use a simulação de datas abaixo. Deixe uma obrigação de segunda-feira sem concluir e avance para terça-feira. A etapa deve permanecer atrasada, postergada para o dia seguinte, sem eliminar outras etapas. Uma conclusão tardia durante a mesma semana deve preservar o registro do atraso.
+9. UC07: em Histórico, selecione uma semana e clique nas marcações. Abra Ver registros detalhados e utilize os filtros. Não há edição ou exclusão de ocorrências na aplicação. Reinicie o servidor e confira que os dados continuam disponíveis.
+
+Nota de rastreabilidade: os IDs acima foram transcritos do diagrama da Etapa 3 (página 4 do PDF), não da tabela de especificações da página 6, que contém divergências de numeração. A equipe deve reconciliar esses identificadores na documentação final antes de consolidar a matriz. O roteiro é técnico e não substitui a aceitação formal pelo cliente.
+
+Dados fictícios disponíveis (banco novo):
+Nome            Cargo           E-mail                  Senha
+Alex Ribeiro    Decano          morador1@example.test   TaskRep-01!
+Bruno Prado     Vice-decano     morador2@example.test   TaskRep-02!
+Caio Nunes      Conselheiro     morador3@example.test   TaskRep-03!
+Daniel Campos   Morador         morador4@example.test   TaskRep-04!
+Enzo Torres     Morador         morador5@example.test   TaskRep-05!
+Felipe Martins  Morador         morador6@example.test   TaskRep-06!
+Hugo Vale       Morador         morador7@example.test   TaskRep-07!
+Igor Duarte     Morador         morador8@example.test   TaskRep-08!
+
+O banco novo possui oito moradores, nove tarefas, oito unidades de escala e 31 etapas iniciais. Louça é diária e compartilha o responsável com Geladeira; as demais tarefas começam no regime Padrão. Para um novo morador, a senha inicial segue TaskRep-NN!, em que NN é o ID exibido no cadastro, com pelo menos dois dígitos. Os nomes e e-mails dos usuários de teste são fictícios.
+
+Testes automatizados:
+     npm test
+Verificação da compilação e dependências:
+     npm run build
+     npm audit
+Em 12/12/2026, no ambiente Windows da equipe, foram obtidos 42 testes automatizados aprovados, compilação bem-sucedida com Vite 6.4.6 e nenhuma vulnerabilidade conhecida reportada pelo npm audit. Esses resultados não equivalem ao aceite do cliente nem à medição formal de usabilidade ou desempenho.
+
+Simulação opcional de datas (PowerShell, Windows):
+Pare o servidor. Utilize uma base demo nova (se data/demo.db já existir, preserve-a em backup, com o servidor parado). Execute:
+     $env:TASKREP_DEMO_AGORA = '2026-12-07T12:00:00'
+     npm start
+Entre com uma conta fictícia. Deixe ao menos uma etapa de segunda-feira em aberto. Para cada novo horário, pare o servidor com Ctrl+C, altere TASKREP_DEMO_AGORA e execute npm start novamente. O relógio de teste é fixo e o banco separado é data/demo.db.
+- 2026-12-08T00:01:00: verificar postergação de segunda para terça.
+- 2026-12-11T00:01:00: verificar atraso de manutenção não concluída até quinta.
+- 2026-12-13T17:59:00: verificar que a próxima semana ainda não foi gerada automaticamente.
+- 2026-12-13T18:00:00: verificar publicação automática da semana de 14/12 (não a publique manualmente antes deste teste).
+- 2026-12-14T00:01:00: verificar início de nova escala, sem acumular pendências anteriores. As não concluídas ficam no histórico como atrasadas.
+Não retroceda o relógio em uma base de simulação já usada. Para voltar ao horário real, pare o servidor e execute:
+     Remove-Item Env:TASKREP_DEMO_AGORA -ErrorAction SilentlyContinue
+     npm start
+
+-- LIMITAÇÕES CONHECIDAS --
+
+- O rodízio pressupõe exatamente oito moradores ativos e oito unidades válidas, conforme o cenário inicial. Reatribuições excepcionais podem alterar a distribuição efetivamente cumprida, sem mudar o rodízio futuro.
+- O agendador precisa do servidor em execução. Verifica a cada cinco segundos; ao voltar de uma parada, recupera a escala vigente, mas não reconstrói semanas passadas não publicadas.
+- A etapa atrasada permanece aberta até o fim do domingo da semana de origem, com uma postergação por etapa, sem acumular obrigações na próxima semana.
+- A atualização automática do quadro em outro dispositivo pode levar até 15 segundos.
+- Autenticação destinada à avaliação local, com credenciais fictícias previsíveis e sem fluxo de troca ou recuperação de senha. O histórico é protegido na aplicação e por triggers SQLite, não contra quem administra diretamente o arquivo do banco. Não exponha esta versão à internet.
+- Acesso móvel opcional: na mesma rede privada de confiança, com o servidor parado, execute $env:TASKREP_HOST = '0.0.0.0' e npm start; use http://IP_DO_COMPUTADOR:8080 no celular. O padrão é somente acesso local.
+- Fora do escopo implementado: trocas voluntárias, viagens, contestações, penalidades, votação, notificações externas, finanças e pontuação.
+- Usabilidade e desempenho nos critérios formais da disciplina ainda precisam de evidências específicas; aceitação do cliente não é comprovada pelos testes automatizados.
+
+-- CONTATO --
+
+Gabriel Santos Caldeira: [gabriel.caldeira1@aluno.ufop.edu.br]
+João Vitor Pereira Machado: [PREENCHER E-MAIL]
+Vinícius Cardoso de Souza: [vinicius.cardoso1@aluno.ufop.edu.br]
