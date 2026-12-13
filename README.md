@@ -1,75 +1,98 @@
-# TaskRep
+﻿# TaskRep
 
-Sistema de gestão e auditoria de tarefas domésticas desenvolvido para a República Alambique, no contexto da disciplina CSI485 — Engenharia de Software I (UFOP/ICEA, 2026/2).
+Sistema de organização e acompanhamento de tarefas domésticas para repúblicas estudantis.
 
-**Equipe:** Gabriel Santos Caldeira, João Vitor Pereira Machado e Vinícius Cardoso de Souza.
+Desenvolvido para a República Alambique como projeto da disciplina de Engenharia de Software I da UFOP.
 
-## MVP
+## Sobre o projeto
 
-A versão funcional 2.5 reúne o quadro semanal de tarefas, gestão de moradores e tarefas, rodízio automático, reatribuição justificada, registro de conclusões e histórico de ocorrências. O sistema possui login local, permissões por cargo e interface adaptada a computadores e celulares.
+O TaskRep surgiu da necessidade de facilitar a organização das tarefas da república, substituindo o quadro branco por uma ferramenta digital que permite acompanhar a escala semanal, registrar conclusões e consultar o histórico de atividades da casa.
 
-A entrega E4-1 será identificada pela tag `mvp`. Consulte o [LEIAME.txt](LEIAME.txt) para o roteiro completo de instalação, credenciais fictícias, testes e limitações.
+## Funcionalidades
 
-## Executar localmente
+- Quadro semanal de tarefas e responsáveis.
+- Rodízio automático de tarefas.
+- Cadastro e gerenciamento de moradores.
+- Configuração de tarefas e frequências.
+- Registro de conclusões e atrasos.
+- Histórico semanal de atividades.
+- Ajustes de escala pela gestão da república.
+- Autenticação e permissões por cargo.
+- Interface adaptada para computadores e celulares.
 
-Requisitos: Node.js 22.13 ou superior (recomendado 24 LTS), npm, navegador moderno e internet para a primeira instalação. Na raiz do projeto:
+## Tecnologias
 
-```sh
+- React
+- JavaScript
+- Node.js
+- Express
+- SQLite
+- Vite
+
+## Como executar
+
+É necessário ter o Node.js 22.13 ou superior instalado. Recomendamos o Node.js 24 LTS.
+
+Clone o repositório:
+
+```bash
+git clone -b mvp https://github.com/gabriel-automations/taskrep.git
+cd taskrep
+```
+
+Instale as dependências e inicie a aplicação:
+
+```bash
 npm ci
 npm start
 ```
 
-Abra <http://127.0.0.1:8080>. O SQLite é fornecido pelo Node.js; o banco fictício é inicializado automaticamente. Não é necessário instalar um servidor de banco separado.
+Acesse http://localhost:8080 no navegador.
 
-| Perfil inicial | E-mail fictício | Senha fictícia |
-| --- | --- | --- |
-| Decano | `morador1@example.test` | `TaskRep-01!` |
-| Vice-decano | `morador2@example.test` | `TaskRep-02!` |
-| Conselheiro | `morador3@example.test` | `TaskRep-03!` |
-| Morador | `morador4@example.test` | `TaskRep-04!` |
+O banco de dados é criado automaticamente na primeira execução.
 
-Dados e credenciais de teste são fictícios. A aplicação destina-se à avaliação local, não à exposição pública na internet.
+## Dados de exemplo
 
-## Funcionalidades
+Para iniciar o sistema com três semanas de histórico fictício, execute os comandos abaixo antes da primeira inicialização:
 
-- Cadastro de moradores, cargos e tarefas por cômodo.
-- Quadro semanal e consulta individual de obrigações.
-- Rodízio automático no domingo, com horário configurável.
-- Regimes padrão, diário e dias específicos, com agrupamento de tarefas leves.
-- Reatribuição de etapas abertas pela gestão, mediante justificativa.
-- Conclusão, postergação e histórico auditável, sem acumular obrigações entre semanas.
-- Transferência de Decano com indicação de sucessor.
-
-## Tecnologias e organização
-
-Node.js, Express, React, Vite e SQLite (`node:sqlite`).
-
-```text
-backend/
-  auth.js             Autenticação e sessões
-  dominio.js          Regras e entidades de domínio
-  servico.js          Operações e transações
-  banco.js            Persistência e migrações
-  schema.sql          Estrutura e proteção do histórico
-  server.js           API HTTP, agendador e frontend compilado
-frontend/
-  src/main.jsx        Interface e integração HTTP
-  src/quadro.js       Organização das marcações do quadro
-  src/style.css       Estilos, temas e responsividade
-tests/                Testes automatizados
-LEIAME.txt            Roteiro de avaliação (Template 25)
+```bash
+node popular-exemplo.mjs
+npm start
 ```
 
-## Verificação técnica
+### Contas para acesso
 
-```sh
+| Perfil | E-mail | Senha |
+|---|---|---|
+| Decano | morador1@example.test | TaskRep-01! |
+| Vice-decano | morador2@example.test | TaskRep-02! |
+| Conselheiro | morador3@example.test | TaskRep-03! |
+| Morador | morador4@example.test | TaskRep-04! |
+
+Os dados e as credenciais são fictícios. Esta versão é destinada à execução local e à avaliação acadêmica.
+
+## Testes
+
+Para executar os testes automatizados:
+
+```bash
 npm test
-npm run build
-npm audit
 ```
 
-Em 12/12/2026, no ambiente Windows da equipe: 42/42 testes aprovados, build concluído com Vite 6.4.6 e zero vulnerabilidades conhecidas reportadas pelo npm audit. A aceitação formal e as medições de usabilidade e desempenho são verificações distintas. As limitações conhecidas estão no LEIAME.
+Para gerar o build da aplicação:
 
-## Créditos técnicos e uso de IA
+```bash
+npm run build
+```
 
-Node.js, Express, React, Vite e plugin React são distribuídos sob licenças de código aberto; SQLite é de domínio público. Consulte as licenças distribuídas com as dependências. Houve assistência de IA na geração e adaptação do código e na revisão técnica e textual; a equipe deve declarar e validar esse uso conforme a política da disciplina (Template 13).
+Consulte o arquivo [LEIAME.txt](LEIAME.txt) para instruções detalhadas de instalação e avaliação do MVP.
+
+## Equipe
+
+- Gabriel Santos Caldeira
+- João Vitor Pereira Machado
+- Vinícius Cardoso de Souza
+
+Universidade Federal de Ouro Preto - UFOP
+
+ICEA | CSI485 - Engenharia de Software I | 2026/2
