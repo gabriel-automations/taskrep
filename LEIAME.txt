@@ -107,5 +107,5 @@ Não retroceda o relógio em uma base de simulação já usada. Para voltar ao h
 -- CONTATO --
 
 Gabriel Santos Caldeira: [gabriel.caldeira1@aluno.ufop.edu.br]
-João Vitor Pereira Machado: [PREENCHER E-MAIL]
+João Vitor Pereira Machado: [joao.vpm@aluno.ufop.edu]
 Vinícius Cardoso de Souza: [vinicius.cardoso1@aluno.ufop.edu.br]
